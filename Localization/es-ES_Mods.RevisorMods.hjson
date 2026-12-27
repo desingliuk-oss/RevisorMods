@@ -1,0 +1,76 @@
+Ventana: {
+	Titulo: Revisor de mods
+	Boton: Revisar compatibilidad
+	Comando: Muestra la compatibilidad de tus mods
+	PestanaFallos: Fallos
+	PestanaMundos: Mundos
+	PestanaJefes: Jefes
+	PestanaNpcs: NPC
+	PestanaObjetos: Objetos
+	Volver: Volver a los mods
+	Cerrar: Cerrar
+	Repetir: Revisar otra vez
+	Desactivar: Desactivar los que fallan ({0})
+	Recargar: Recargar mods
+	RecargarIgual: Recargar de todos modos
+	Revisando: Revisando tus mods. Puede tardar unos segundos...
+	Error: No se pudo terminar la revisión. Los detalles están en client.log.
+	SinFallos: No se prevé ningún fallo al cargar. Mods revisados: {0}.
+	ConFallos: Mods que fallarían al cargar: {0} de {1}.
+	LimiteFallos: Se comprueban versiones y piezas que faltan. Un mod puede cargar bien y aun así fallar durante la partida.
+	MotivoNoInstalado: Está activado, pero no hay ninguna versión instalada que sirva para tu tModLoader.
+	MotivoFaltaDependencia: Necesita {0}, que no está activo.
+	MotivoVersionDistinta: Pide {0} {1} y tienes la {2}.
+	MotivoPiezasAusentes: Partes de {0} que necesita y no existen en la versión instalada: {3}
+	MotivoIlegible: No se pudo leer su archivo. Puede estar dañado o a medio descargar.
+	YMas: y {0} más
+	HechoPara: Versión {0}, hecha para tModLoader {1}
+	ConsejoMundos: No se puede saber si un mundo se dañará. Haz una copia antes de añadir, quitar o actualizar estos mods.
+	CreaMundo: Pueden intervenir al crear el mundo ({0})
+	CreaMundoNota: Si los añades a un mundo ya creado, puede faltarle parte de su contenido.
+	CambiaHardmode: Pueden intervenir al pasar a Hardmode ({0})
+	Bloques: Añaden bloques o paredes ({0})
+	BloquesNota: Si quitas uno, lo suyo queda en el mundo como contenido no cargado hasta que vuelvas a activarlo.
+	BloquesFila: "{0}: {1} bloques y paredes, {2} objetos"
+	ConsejoJefes: Si varios mods cambian el comportamiento de un jefe, el combate puede ser distinto de lo esperado.
+	JefeRepetido: "{0}: está en {1} mods"
+	JefeRepetidoNota: Cada mod incluye su propia versión. Puede cambiar su aspecto, sus ataques o sus recompensas.
+	JefesNuevos: "{0} añade jefes ({1})"
+	Gemelos: Los Gemelos
+	SenorLuna: Señor de la Luna
+	Buscar: Busca un nombre o un mod
+	SoloCoincidencias: Mostrando: coincidencias
+	VerTodo: Mostrando: todo
+	SinResultados: No hay resultados.
+	HayMas: Se muestran {0} de {1}. Usa el buscador para encontrar el resto.
+	CoincidirNoEsError: Coincidir no es un error. Indica que algo puede funcionar distinto de lo que describe uno de los mods.
+	SeConocen: (uno tiene en cuenta al otro)
+	Numero: Número {0}
+	AspectoComportamiento: Comportamiento
+	AspectoEstadisticas: Estadísticas
+	AspectoUso: Uso
+	AspectoCombate: Combate
+	AspectoBotin: Botín
+	AspectoTienda: Tienda
+	AspectoDescripcion: Descripción
+	AspectoApariencia: Apariencia
+	AspectoOtros: Otros
+}
+
+Keybinds.AbrirRevision.DisplayName: Abrir el revisor de mods
+
+Configs: {
+	ConfigRevisor: {
+		DisplayName: Opciones del revisor
+
+		RevisarAlRecargar: {
+			Label: Revisar antes de recargar
+			Tooltip: Cuando cambias la lista de mods, la revisa antes de cargarlos.
+		}
+
+		SoloSiHayFallos: {
+			Label: Detenerse solo si hay fallos
+			Tooltip: Si no se prevé ningún fallo, recarga directamente sin mostrar la ventana.
+		}
+	}
+}

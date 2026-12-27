@@ -1,0 +1,11 @@
+Revisa tus mods antes de cargarlos y muestra:
+- cuáles fallarían y por qué
+- cuáles dejan más huella en tus mundos
+- qué jefes, NPC y objetos tocan varios mods a la vez
+Ábrelo en el menú de mods, con /revisar o con una tecla.
+
+Checks your mods before they load and shows:
+- which ones would fail, and why
+- which ones leave the biggest mark on your worlds
+- which bosses, NPCs and items are touched by several mods
+Open it from the mods menu, with /modcheck or with a key.

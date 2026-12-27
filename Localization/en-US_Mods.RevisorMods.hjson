@@ -1,0 +1,76 @@
+Ventana: {
+	Titulo: Mod Checker
+	Boton: Check compatibility
+	Comando: Shows the compatibility of your mods
+	PestanaFallos: Failures
+	PestanaMundos: Worlds
+	PestanaJefes: Bosses
+	PestanaNpcs: NPCs
+	PestanaObjetos: Items
+	Volver: Back to mods
+	Cerrar: Close
+	Repetir: Check again
+	Desactivar: Disable failing mods ({0})
+	Recargar: Reload mods
+	RecargarIgual: Reload anyway
+	Revisando: Checking your mods. This can take a few seconds...
+	Error: The check could not finish. See client.log for details.
+	SinFallos: No load failures expected. Mods checked: {0}.
+	ConFallos: Mods that would fail to load: {0} of {1}.
+	LimiteFallos: This checks versions and missing parts. A mod can load correctly and still fail while you play.
+	MotivoNoInstalado: It is enabled, but no installed version works with your tModLoader.
+	MotivoFaltaDependencia: Needs {0}, which is not enabled.
+	MotivoVersionDistinta: Asks for {0} {1}, but you have {2}.
+	MotivoPiezasAusentes: Parts of {0} it needs that are missing from the installed version: {3}
+	MotivoIlegible: Its file could not be read. It may be damaged or partly downloaded.
+	YMas: and {0} more
+	HechoPara: Version {0}, made for tModLoader {1}
+	ConsejoMundos: There is no way to know if a world will break. Back it up before you add, remove or update these mods.
+	CreaMundo: Can take part in world creation ({0})
+	CreaMundoNota: If you add them to an existing world, some of their content may be missing.
+	CambiaHardmode: Can take part in the change to Hardmode ({0})
+	Bloques: Add tiles or walls ({0})
+	BloquesNota: If you remove one, its content stays in the world as unloaded until you enable it again.
+	BloquesFila: "{0}: {1} tiles and walls, {2} items"
+	ConsejoJefes: If several mods change how a boss behaves, the fight may differ from what you expect.
+	JefeRepetido: "{0}: found in {1} mods"
+	JefeRepetidoNota: Each mod includes its own version. Its looks, attacks or rewards may change.
+	JefesNuevos: "{0} adds bosses ({1})"
+	Gemelos: The Twins
+	SenorLuna: Moon Lord
+	Buscar: Search for a name or a mod
+	SoloCoincidencias: Showing: overlaps
+	VerTodo: Showing: everything
+	SinResultados: No results.
+	HayMas: Showing {0} of {1}. Use the search box to find the rest.
+	CoincidirNoEsError: An overlap is not an error. It means something may work differently from what one of the mods describes.
+	SeConocen: (one takes the other into account)
+	Numero: Number {0}
+	AspectoComportamiento: Behavior
+	AspectoEstadisticas: Stats
+	AspectoUso: Use
+	AspectoCombate: Combat
+	AspectoBotin: Loot
+	AspectoTienda: Shop
+	AspectoDescripcion: Description
+	AspectoApariencia: Looks
+	AspectoOtros: Other
+}
+
+Keybinds.AbrirRevision.DisplayName: Open the mod checker
+
+Configs: {
+	ConfigRevisor: {
+		DisplayName: Checker options
+
+		RevisarAlRecargar: {
+			Label: Check before reloading
+			Tooltip: When you change your mod list, checks it before loading the mods.
+		}
+
+		SoloSiHayFallos: {
+			Label: Stop only for failures
+			Tooltip: If no failure is expected, reloads right away without showing the window.
+		}
+	}
+}

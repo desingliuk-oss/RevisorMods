@@ -1,0 +1,23 @@
+[h1]Revisor de mods[/h1]
+Revisa tus mods [b]antes de cargarlos[/b] y te explica qué puede fallar.
+[list]
+[*]Predice qué mods fallarían al cargar y por qué.
+[*]Permite desactivar con un clic los que fallan.
+[*]Señala los mods que dejan más huella en tus mundos.
+[*]Muestra qué jefes, NPC y objetos tocan varios mods a la vez.
+[/list]
+Ábrelo en el menú de mods, con /revisar o con una tecla.
+
+[b]Límites:[/b] un mod puede cargar bien y fallar durante la partida. Que varios mods coincidan no es un error. Haz copias de tus mundos.
+
+[h1]Mod Checker[/h1]
+Checks your mods [b]before they load[/b] and explains what may fail.
+[list]
+[*]Predicts which mods would fail to load, and why.
+[*]Lets you disable the failing ones with one click.
+[*]Points out the mods that leave the biggest mark on your worlds.
+[*]Shows which bosses, NPCs and items are touched by several mods.
+[/list]
+Open it from the mods menu, with /modcheck or with a key.
+
+[b]Limits:[/b] a mod can load correctly and still fail while you play. An overlap is not an error. Back up your worlds.

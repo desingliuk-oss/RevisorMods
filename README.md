@@ -1,0 +1,38 @@
+# Revisor de mods / Mod Checker
+
+Mod para tModLoader que revisa tus mods **antes de cargarlos**. Autor: Liu.
+
+## Qué hace
+
+- Predice qué mods fallarían al cargar y explica por qué.
+- Señala los mods que dejan más huella en tus mundos.
+- Muestra qué jefes, NPC y objetos tocan varios mods a la vez.
+- Funciona en español e inglés, según el idioma del juego.
+
+Solo lee los archivos de los mods: no ejecuta su código ni envía datos por internet.
+
+## Cómo abrirlo
+
+- En el menú de mods, con **Revisar compatibilidad**.
+- Dentro de un mundo, con `/revisar`, `/modcheck` o la tecla que elijas en Controles.
+- Se abre solo al recargar si has cambiado la lista de mods. Se puede apagar en sus opciones.
+
+## Límites
+
+- Comprueba versiones y piezas que faltan. Un mod puede cargar bien y fallar durante la partida.
+- Detecta que un mod toca algo, no cuánto lo cambia. Coincidir no es un error.
+- No puede saber si un mundo se dañará. Haz copias.
+
+## Compilar
+
+Copia esta carpeta en `ModSources` con el nombre `RevisorMods` y usa **Compilar y recargar** en tModLoader. Hace falta el SDK de .NET 8.
+
+| Carpeta | Contenido |
+|---|---|
+| `Motor` | Lee los mods y busca problemas. No depende de Terraria. |
+| `Interfaz` | La ventana. |
+| `Localization` | Los textos en español e inglés. |
+
+## English
+
+Checks your mods before they load, predicts load failures, and shows which bosses, NPCs and items are touched by several mods. Open it from the mods menu, with `/modcheck`, or with a key. It only reads mod files: it never runs their code or sends data online.

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Dentro de ModSources usa el archivo de tModLoader; fuera, la instalación de Steam. -->
+  <Import Project="..\tModLoader.targets" Condition="Exists('..\tModLoader.targets')" />
+  <Import Project="C:\Program Files (x86)\Steam\steamapps\common\tModLoader\tMLMod.targets" Condition="!Exists('..\tModLoader.targets')" />
+  <PropertyGroup>
+    <AssemblyName>RevisorMods</AssemblyName>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12.0</LangVersion>
+    <!-- No incluye la ruta de tu PC en el archivo compilado. -->
+    <PathMap>$(MSBuildProjectDirectory)=RevisorMods</PathMap>
+  </PropertyGroup>
+</Project>
