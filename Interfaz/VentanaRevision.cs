@@ -72,6 +72,7 @@ public class VentanaRevision : UIState, IHaveBackButtonCommand
 			b.Left.Set(0, 0.2f * i++);
 			b.Width.Set(-6, 0.2f);
 			b.Top.Set(18, 0);
+			b.OnUpdate += _ => b.BorderColor = p == actual ? Ambar : Color.Black;
 			pestanas[p] = b;
 			panel.Append(b);
 		}
@@ -129,7 +130,7 @@ public class VentanaRevision : UIState, IHaveBackButtonCommand
 
 	private static UITextPanel<string> Boton(string texto, Action accion)
 	{
-		var b = new UITextPanel<string>(texto, 0.85f) { BackgroundColor = UICommon.DefaultUIBlue };
+		var b = new UITextPanel<string>(texto, 0.85f);
 		b.Height.Set(34, 0);
 		b.PaddingTop = b.PaddingBottom = 8;
 		b.PaddingLeft = b.PaddingRight = 4;
@@ -358,8 +359,12 @@ public class VentanaRevision : UIState, IHaveBackButtonCommand
 			.Where(x => busqueda.Length == 0 || Plano(x.nombre).Contains(busqueda)
 				|| x.e.Aspectos.Values.Any(m => m.Any(n => Plano(revision.Visible(n)).Contains(busqueda))))
 			.OrderBy(x => !x.e.Coincide).ThenBy(x => x.nombre, StringComparer.CurrentCultureIgnoreCase).ToList();
+		// Terraria tiene, por ejemplo, dos «Abeja»: con el número se sabe cuál es cada una.
+		var repetidos = filas.Where(x => x.e.Clave.Mod == null).GroupBy(x => x.nombre).Where(g => g.Count() > 1).Select(g => g.Key).ToHashSet();
 		foreach (var (e, nombre) in filas.Take(MaximoFilas)) {
-			var fila = new Fila().Con(e.Clave.Mod == null ? nombre : $"{nombre} ({revision.Visible(e.Clave.Mod)})", Color.White, 1f);
+			string titulo = e.Clave.Mod != null ? $"{nombre} ({revision.Visible(e.Clave.Mod)})"
+				: repetidos.Contains(nombre) ? $"{nombre} (n.º {e.Clave.Id})" : nombre;
+			var fila = new Fila().Con(titulo, Color.White, 1f);
 			PonerAspectos(fila, e);
 			lista.Add(fila);
 		}
