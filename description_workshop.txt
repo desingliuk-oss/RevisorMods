@@ -22,4 +22,12 @@ Open it from the mods menu, with /modcheck or with a key.
 
 [b]Limits:[/b] a mod can load correctly and still fail while you play. An overlap is not an error. Back up your worlds.
 
+[h1]Mods probados / Tested mods[/h1]
+Probado a la vez con estos 85 mods, en un jugador, sin errores causados por este mod. No garantiza versiones futuras.
+Tested together with these 85 mods, in single player, with no errors caused by this mod. Future versions are not guaranteed.
+
+absoluteAquarian Utilities (SerousCommonLib), Advanced World Generation, AlchemistNPC Lite, Angler Shop, Antisocial, ARSENAL - Weapons expansion mod, Atmospheric Torches, Begone, Evil! (Disable Evil Biome Spread), Better Blending, Better Caves, Better Fishing, Better Friendly NPCs, Biome Titles, Boss Checklist, Calamity - Fargo's Souls DLC, Calamity Fables, Calamity Mod, Calamity Mod Infernum Mode, Calamity Mod Music, Calamity Ranger Expansion, Calamity's Vanities, Calamity: Hunt of the Old God, Calamity: Wrath of the Gods, Calamity: Wrath of the Machines, Cheat Sheet, Colored Damage Types, Compatibility Checker (Beta), Concise Mods List, Craftable Calamity Items, Craftable Pylons, DAYBREAK, Dialogue Panel Rework, Every Weapon is Craftable, Fargo's Best of Both Worlds, Fargo's Music Mod, Fargo's Mutant Mod, Fargo's Souls: Returnal, Gravitation Don't Flip the Screen, Heart Crystal & Life Fruit Glow, Infernal Arsenal Mod, Infernum SOTS Sanctuary WorldGen Adjuster, InnoVault, Instant Platform Fallthrough, Item Proficiency, Large Herbs 大型草药, Loot Beams, LuiAFK Reborn, LuiAFK Utilities, Luminance, Magic Builder, Magic Storage, Max Stack Plus Extra, More Accessory Slots (More Accessories), Not Consumable Boss Summon Items + New vanilla Boss Summons, OmniSwing, Orchid Mineshaft, Ore Excavator (1.4.3/1.4.4 Veinminer), Particle Library, Player Proxy Lib, Pylons Prevent Evils, Quality of Terraria 更好的体验, Rare Drop Notification, Recipe Browser, Recipe Browser include Magic Storage, Remnant Of The Ancients, Remnants, Revengeance+, Sangar Utilities, Shields Of Cthulhu, Shimmer Extra (Shimmer Expansion), Shoe Slot, Shop Expander, Shorter Respawn Time, SilkyUI, Smarter Cursor, Structure Helper, Subworld Library, Syla's Resource Pack Library, Thorium Mod, Thrower Unification, tPackBuilder, Which Mod Is This From? (WMITF), Wing Slot Extra, Wombat's General Improvements, You
+
+[url=https://github.com/desingliuk-oss/RevisorMods/blob/main/COMPATIBILIDAD.md]Versiones / Versions[/url]
+
 [url=https://github.com/desingliuk-oss/RevisorMods]GitHub[/url]

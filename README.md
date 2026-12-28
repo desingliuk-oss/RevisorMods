@@ -53,6 +53,10 @@ Copia esta carpeta en `ModSources` con el nombre `RevisorMods` y usa **Compilar 
 | `Interfaz` | La ventana. |
 | `Localization` | Los textos en español e inglés. |
 
+## Compatibilidad
+
+Probado a la vez con 85 mods de otros autores, como Calamity, Thorium, Fargo's Souls e Infernum. La [lista completa con versiones](COMPATIBILIDAD.md) indica también qué falta por probar.
+
 ## Licencia
 
 Puedes usarlo gratis, incluirlo en colecciones y aprender del código. No puedes volver a subirlo, venderlo ni presentarlo como tuyo. Si reutilizas una parte, da crédito a **Liu** y enlaza aquí. Los detalles están en [LICENSE.md](LICENSE.md).
