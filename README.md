@@ -9,7 +9,7 @@ Mod para tModLoader que revisa tus mods **antes de cargarlos**. Autor: Liu.
 - Muestra qué jefes, NPC y objetos tocan varios mods a la vez.
 - Funciona en español e inglés, según el idioma del juego.
 
-Solo lee los archivos de los mods: no ejecuta su código ni envía datos por internet.
+Lee los mods con las funciones del propio tModLoader: no ejecuta su código, no modifica archivos y no envía datos por internet.
 
 ## Cómo abrirlo
 
@@ -49,7 +49,7 @@ Copia esta carpeta en `ModSources` con el nombre `RevisorMods` y usa **Compilar 
 
 | Carpeta | Contenido |
 |---|---|
-| `Motor` | Lee los mods y busca problemas. No depende de Terraria. |
+| `Motor` | Lee los mods y busca problemas. |
 | `Interfaz` | La ventana. |
 | `Localization` | Los textos en español e inglés. |
 

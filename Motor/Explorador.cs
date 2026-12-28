@@ -63,7 +63,7 @@ public sealed class Explorador
 	{
 		var h = new Huella();
 		foreach (var clase in dll.Tipos.Values) {
-			string raiz = Raiz(clase);
+			string raiz = Raiz(clase.FullName);
 			switch (raiz) {
 				case null:
 					Infernum(clase, h);
@@ -86,16 +86,15 @@ public sealed class Explorador
 	}
 
 	/// <summary>¿Es un GlobalNPC, un ModItem...? Sube por la herencia, también a otros mods.</summary>
-	private string Raiz(TypeDefinition clase)
+	private string Raiz(string clase)
 	{
 		var actual = dll;
-		for (int i = 0; i < 20 && clase?.BaseType != null; i++) {
-			var b = clase.BaseType.GetElementType();
-			if (Raices.Contains(b.FullName))
-				return b.FullName[ML.Length..];
-			if (!todos.TryGetValue(actual.Dueno(b), out actual))
+		for (int i = 0; i < 20 && actual.Tiene(clase) && actual.Base(clase) is { } b; i++) {
+			if (Raices.Contains(b.clase))
+				return b.clase[ML.Length..];
+			if (!todos.TryGetValue(b.ens, out actual))
 				return null;
-			clase = actual.Tipos.GetValueOrDefault(b.FullName);
+			clase = b.clase;
 		}
 		return null;
 	}

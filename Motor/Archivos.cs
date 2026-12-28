@@ -1,50 +1,40 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using Mono.Cecil;
+using Terraria.ModLoader.Core;
 
 namespace RevisorMods.Motor;
 
-/// <summary>Dónde están las cosas y qué mods se quieren activar.</summary>
-public sealed record Entorno(string RutaJuego, Version Tml, string CarpetaMods,
-	string CarpetaWorkshop, string Modpack, IReadOnlyCollection<string> Activos);
+/// <summary>Los mods que tModLoader ha encontrado, ya elegida la versión de cada uno, y cuáles se quieren activar.</summary>
+public sealed record Entorno(IReadOnlyDictionary<string, ArchivoTmod> Instalados, IReadOnlyCollection<string> Activos);
 
 public sealed record Dependencia(string Mod, Version Pedida, bool Obligatoria);
 
-/// <summary>Un archivo .tmod. Solo se leen sus bytes: nunca se ejecuta su código.</summary>
+/// <summary>
+/// Un archivo .tmod, leído con el lector del propio tModLoader. Solo se miran sus bytes: nunca se ejecuta su código.
+/// </summary>
 public sealed class ArchivoTmod
 {
-	public readonly string Ruta, Origen, Nombre;
+	private const BindingFlags Todo = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic;
+
+	public readonly string Nombre;
 	public readonly Version Version, Tml;
-	private readonly Dictionary<string, (long posicion, int normal, int comprimido)> indice = new();
-	private readonly long inicio;
+	private readonly TmodFile archivo;
 
 	public string NombreVisible { get; private set; }
 	public List<Dependencia> Dependencias { get; } = new();
 
-	public ArchivoTmod(string ruta, string origen)
+	/// <summary>Abre el archivo aparte, para no estorbar al juego si ese mod está cargado.</summary>
+	public ArchivoTmod(TmodFile original)
 	{
-		Ruta = ruta;
-		Origen = origen;
-		using var r = new BinaryReader(File.OpenRead(ruta), Encoding.UTF8);
-		if (Encoding.ASCII.GetString(r.ReadBytes(4)) != "TMOD")
-			throw new InvalidDataException("No es un .tmod");
-		Tml = LeerVersion(r.ReadString());
-		r.BaseStream.Seek(20 + 256 + 4, SeekOrigin.Current); // huella, firma y tamaño
-		Nombre = r.ReadString();
-		Version = LeerVersion(r.ReadString());
-		long posicion = 0;
-		for (int n = r.ReadInt32(); n > 0; n--) {
-			string archivo = r.ReadString();
-			int normal = r.ReadInt32(), comprimido = r.ReadInt32();
-			indice[archivo] = (posicion, normal, comprimido);
-			posicion += comprimido;
-		}
-		inicio = r.BaseStream.Position;
-		NombreVisible = Nombre;
+		archivo = (TmodFile)Activator.CreateInstance(typeof(TmodFile), Todo, null, new object[] { original.path, null, null }, null);
+		NombreVisible = Nombre = original.Name;
+		Version = LeerVersion(original.Version.ToString());
+		Tml = LeerVersion(original.TModLoaderVersion.ToString());
 	}
 
 	/// <summary>Completa siempre a cuatro números, para que 1.6 y 1.6.0.0 sean iguales.</summary>
@@ -54,20 +44,10 @@ public sealed class ArchivoTmod
 		return new Version(p[0], p[1], p[2], p[3]);
 	}
 
-	public byte[] Leer(string archivo)
+	public byte[] Leer(string nombre)
 	{
-		if (!indice.TryGetValue(archivo, out var e))
-			return null;
-		using var f = File.OpenRead(Ruta);
-		f.Seek(inicio + e.posicion, SeekOrigin.Begin);
-		var datos = new byte[e.comprimido];
-		f.ReadExactly(datos);
-		if (e.normal == e.comprimido)
-			return datos;
-		var salida = new byte[e.normal];
-		using var d = new DeflateStream(new MemoryStream(datos), CompressionMode.Decompress);
-		d.ReadExactly(salida);
-		return salida;
+		using (archivo.Open())
+			return archivo.GetBytes(nombre);
 	}
 
 	/// <summary>Lee las dependencias y el nombre visible del archivo interno "Info".</summary>
@@ -106,13 +86,15 @@ public sealed class ArchivoTmod
 }
 
 /// <summary>Código compilado de un mod o del juego, preparado para buscar en él.</summary>
-public sealed class Ensamblado
+public class Ensamblado
 {
 	public readonly string Nombre;
 	public readonly ModuleDefinition Modulo;
 	public readonly Dictionary<string, TypeDefinition> Tipos = new();
-	public readonly HashSet<string> Exportados;
+	private readonly HashSet<string> exportados;
 	private readonly Dictionary<string, HashSet<string>> miembros = new();
+
+	protected Ensamblado(string nombre) => Nombre = nombre;
 
 	public Ensamblado(string nombre, byte[] datos)
 	{
@@ -120,10 +102,18 @@ public sealed class Ensamblado
 		Modulo = ModuleDefinition.ReadModule(new MemoryStream(datos), new ReaderParameters(ReadingMode.Deferred));
 		foreach (var t in Modulo.GetTypes())
 			Tipos[t.FullName] = t;
-		Exportados = Modulo.ExportedTypes.Select(t => t.FullName).ToHashSet();
+		exportados = Modulo.ExportedTypes.Select(t => t.FullName).ToHashSet();
 	}
 
-	public HashSet<string> Miembros(string clase)
+	public virtual bool Tiene(string clase) => Tipos.ContainsKey(clase);
+
+	public virtual bool Exporta(string clase) => exportados.Contains(clase);
+
+	/// <summary>De qué clase hereda y en qué ensamblado está; null si de ninguna.</summary>
+	public virtual (string ens, string clase)? Base(string clase) =>
+		Tipos[clase].BaseType?.GetElementType() is { } b ? (Dueno(b), b.FullName) : null;
+
+	public virtual HashSet<string> Miembros(string clase)
 	{
 		if (!miembros.TryGetValue(clase, out var m)) {
 			var t = Tipos[clase];
@@ -156,41 +146,70 @@ public sealed class Ensamblado
 	};
 }
 
-public static class Selector
+/// <summary>
+/// El propio juego. No se abre su archivo: ya está en memoria y se le pregunta con reflexión, dando los
+/// nombres y las firmas en el mismo formato que <see cref="Ensamblado"/>.
+/// </summary>
+public sealed class Juego : Ensamblado
 {
-	private static readonly Version Terraria144 = new(2023, 0, 0, 0);
+	private const BindingFlags Todo = BindingFlags.Static | BindingFlags.Instance | BindingFlags.Public
+		| BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
 
-	/// <summary>Elige los mismos archivos que tModLoader: manda el modpack y luego la versión más nueva.</summary>
-	public static Dictionary<string, ArchivoTmod> Elegir(Entorno e)
+	private readonly Dictionary<string, Type> tipos = new();
+	private readonly HashSet<string> cedidos;
+	private readonly Dictionary<string, HashSet<string>> miembros = new();
+
+	public Juego(Assembly juego) : base(juego.GetName().Name)
 	{
-		var fuentes = new List<(string origen, string carpeta, SearchOption opcion)> {
-			("Local", e.CarpetaMods, SearchOption.TopDirectoryOnly),
-			("Workshop", e.CarpetaWorkshop, SearchOption.AllDirectories),
-		};
-		if (!string.IsNullOrEmpty(e.Modpack))
-			fuentes.Add(("Modpack", Path.Combine(e.Modpack, "Mods"), SearchOption.TopDirectoryOnly));
-
-		var elegidos = new Dictionary<string, ArchivoTmod>();
-		foreach (var (origen, carpeta, opcion) in fuentes) {
-			if (string.IsNullOrEmpty(carpeta) || !Directory.Exists(carpeta))
-				continue;
-			foreach (string ruta in Directory.EnumerateFiles(carpeta, "*.tmod", opcion)) {
-				ArchivoTmod a;
-				try {
-					a = new ArchivoTmod(ruta, origen);
-				}
-				catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException) {
-					continue; // descarga a medias o archivo dañado
-				}
-				if (a.Tml < Terraria144 || a.Tml > e.Tml)
-					continue;
-				if (!elegidos.TryGetValue(a.Nombre, out var otro) || Prioridad(a).CompareTo(Prioridad(otro)) > 0)
-					elegidos[a.Nombre] = a;
-			}
-		}
-		return elegidos;
+		foreach (var t in juego.GetTypes())
+			tipos[Completo(t)] = t;
+		cedidos = juego.GetForwardedTypes().Select(Completo).ToHashSet();
 	}
 
-	private static (bool, Version, Version, bool) Prioridad(ArchivoTmod a) =>
-		(a.Origen == "Modpack", a.Version, a.Tml, a.Origen == "Local");
+	public override bool Tiene(string clase) => tipos.ContainsKey(clase);
+
+	public override bool Exporta(string clase) => cedidos.Contains(clase);
+
+	public override (string ens, string clase)? Base(string clase)
+	{
+		var b = tipos[clase].BaseType;
+		if (b == null)
+			return null;
+		if (b.IsGenericType)
+			b = b.GetGenericTypeDefinition();
+		return (b.Assembly.GetName().Name, Completo(b));
+	}
+
+	public override HashSet<string> Miembros(string clase)
+	{
+		if (!miembros.TryGetValue(clase, out var m)) {
+			var t = tipos[clase];
+			miembros[clase] = m = t.GetFields(Todo).Select(f => $"{f.Name}:{Tipo(f.FieldType)}")
+				.Concat(t.GetMethods(Todo).Select(x => Firma(x, x.ReturnType, x.GetGenericArguments().Length)))
+				.Concat(t.GetConstructors(Todo).Select(x => Firma(x, typeof(void), 0))).ToHashSet();
+		}
+		return m;
+	}
+
+	private static string Firma(MethodBase m, Type devuelve, int genericos) =>
+		$"{m.Name}:{(m.IsStatic ? 's' : 'i')}{genericos}({Tipo(devuelve)};{string.Join(";", m.GetParameters().Select(p => Tipo(p.ParameterType)))})";
+
+	/// <summary>Como Type.FullName, pero con «/» entre una clase y la que tiene dentro.</summary>
+	private static string Completo(Type t) => t.IsNested ? $"{Completo(t.DeclaringType)}/{t.Name}"
+		: string.IsNullOrEmpty(t.Namespace) ? t.Name : $"{t.Namespace}.{t.Name}";
+
+	private static string Tipo(Type t)
+	{
+		if (t.IsGenericParameter)
+			return (t.DeclaringMethod != null ? "!!" : "!") + t.GenericParameterPosition;
+		if (t.IsArray)
+			return $"{Tipo(t.GetElementType())}[{t.GetArrayRank()}]";
+		if (t.IsByRef)
+			return "&" + Tipo(t.GetElementType());
+		if (t.IsPointer)
+			return "*" + Tipo(t.GetElementType());
+		if (t.IsFunctionPointer)
+			return "fn";
+		return t.IsGenericType ? $"{Completo(t.GetGenericTypeDefinition())}<{string.Join(",", t.GetGenericArguments().Select(Tipo))}>" : Completo(t);
+	}
 }

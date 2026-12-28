@@ -70,15 +70,14 @@ public static class Revisor
 	public static Revision Revisar(Entorno e, CancellationToken parar = default)
 	{
 		var r = new Revision();
-		var instalados = Selector.Elegir(e);
 		var dlls = new Dictionary<string, Ensamblado> {
-			["tModLoader"] = new("tModLoader", File.ReadAllBytes(e.RutaJuego)),
+			["tModLoader"] = new Juego(typeof(Terraria.Main).Assembly),
 		};
 		var ilegibles = new HashSet<string>();
 		foreach (string mod in e.Activos.OrderBy(m => m, StringComparer.OrdinalIgnoreCase)) {
 			parar.ThrowIfCancellationRequested();
 			r.Mods.Add(mod);
-			if (!instalados.TryGetValue(mod, out var a))
+			if (!e.Instalados.TryGetValue(mod, out var a))
 				continue;
 			r.Archivos[mod] = a;
 			try {
@@ -147,7 +146,7 @@ public static class Revisor
 		foreach (var t in dll.Modulo.GetTypeReferences()) {
 			string ens = dll.Dueno(t);
 			if (ens != dll.Nombre && dlls.TryGetValue(ens, out var otro)
-				&& !otro.Tipos.ContainsKey(t.FullName) && !otro.Exportados.Contains(t.FullName)) {
+				&& !otro.Tiene(t.FullName) && !otro.Exporta(t.FullName)) {
 				clases.Add((ens, t.FullName));
 				Anotar(ens, t.FullName);
 			}
@@ -170,15 +169,13 @@ public static class Revisor
 		while (true) {
 			if (!dlls.TryGetValue(ens, out var dll))
 				return clase != "System.Object";
-			if (!dll.Tipos.TryGetValue(clase, out var t))
+			if (!dll.Tiene(clase))
 				return true; // se avisa aparte como clase ausente
 			if (dll.Miembros(clase).Contains(firma))
 				return true;
-			if (t.BaseType == null)
+			if (dll.Base(clase) is not { } b)
 				return false;
-			var b = t.BaseType.GetElementType();
-			ens = dll.Dueno(b);
-			clase = b.FullName;
+			(ens, clase) = b;
 		}
 	}
 

@@ -14,6 +14,7 @@ using Terraria.GameInput;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Config;
+using Terraria.ModLoader.Core;
 using Terraria.ModLoader.UI;
 using Terraria.UI;
 
@@ -169,18 +170,24 @@ internal static class Puente
 
 	private static string Lista() => string.Join("|", Activos().OrderBy(m => m, StringComparer.Ordinal));
 
+	/// <summary>Los mods que tModLoader cargaría: él los busca, elige la versión y los lee.</summary>
+	private static Dictionary<string, ArchivoTmod> Instalados()
+	{
+		var salida = new Dictionary<string, ArchivoTmod>();
+		foreach (object local in (Array)organizador.GetMethod("FindMods", Todo).Invoke(null, new object[] { false })) {
+			var archivo = (TmodFile)local.GetType().GetField("modFile", Todo).GetValue(local);
+			salida[archivo.Name] = new ArchivoTmod(archivo);
+		}
+		return salida;
+	}
+
 	/// <summary>Revisa en segundo plano. Reutiliza el resultado si la lista no ha cambiado.</summary>
 	internal static Task<Revision> Revisar(bool deNuevo = false)
 	{
 		string lista = Lista();
 		if (!deNuevo && ultima.lista == lista && ultima.tarea is { IsFaulted: false })
 			return ultima.tarea;
-		string dll = typeof(Main).Assembly.Location;
-		string carpetaJuego = Path.GetDirectoryName(dll);
-		var entorno = new Entorno(dll, ArchivoTmod.LeerVersion(BuildInfo.tMLVersion.ToString()),
-			Path.Combine(Main.SavePath, "Mods"),
-			Path.GetFullPath(Path.Combine(carpetaJuego, "..", "..", "workshop", "content", "1281930")),
-			organizador?.GetField("ModPackActive", Todo)?.GetValue(null) as string, Activos().ToList());
+		var entorno = new Entorno(Instalados(), Activos().ToList());
 		ultima = (lista, Task.Run(() => Revisor.Revisar(entorno)));
 		return ultima.tarea;
 	}
