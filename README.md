@@ -17,6 +17,28 @@ Solo lee los archivos de los mods: no ejecuta su código ni envía datos por int
 - Dentro de un mundo, con `/revisar`, `/modcheck` o la tecla que elijas en Controles.
 - Se abre solo al recargar si has cambiado la lista de mods. Se puede apagar en sus opciones.
 
+## Capturas
+
+Tomadas en una partida real con 86 mods activos.
+
+**Avisa antes de recargar si un mod va a fallar:**
+
+![Fallos](capturas/1-fallos.jpg)
+
+**Mods que dejan huella en los mundos:**
+
+![Mundos](capturas/2-mundos.jpg)
+
+**Jefes que tocan varios mods:**
+
+![Jefes](capturas/3-jefes.jpg)
+
+**Dentro del mundo, con `/revisar`:**
+
+![NPC](capturas/4-npc.jpg)
+
+![Objetos](capturas/5-objetos.jpg)
+
 ## Límites
 
 - Comprueba versiones y piezas que faltan. Un mod puede cargar bien y fallar durante la partida.

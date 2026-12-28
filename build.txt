@@ -2,4 +2,4 @@ displayName = Revisor de mods / Mod Checker
 author = Liu
 version = 0.1
 side = Client
-buildIgnore = *.csproj, *.user, *.sln, *.md, .gitignore, .gitattributes, .git\*, bin\*, obj\*, .vs\*, .vscode\*, Properties\*
+buildIgnore = *.csproj, *.user, *.sln, *.md, .gitignore, .gitattributes, .git\*, bin\*, obj\*, .vs\*, .vscode\*, Properties\*, capturas\*
