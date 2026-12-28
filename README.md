@@ -19,7 +19,7 @@ Solo lee los archivos de los mods: no ejecuta su código ni envía datos por int
 
 ## Capturas
 
-Tomadas en una partida real con 86 mods activos.
+Tomadas con 86 mods activos.
 
 **Avisa antes de recargar si un mod va a fallar:**
 
@@ -37,8 +37,6 @@ Tomadas en una partida real con 86 mods activos.
 
 ![NPC](capturas/4-npc.jpg)
 
-![Objetos](capturas/5-objetos.jpg)
-
 ## Límites
 
 - Comprueba versiones y piezas que faltan. Un mod puede cargar bien y fallar durante la partida.
@@ -55,6 +53,12 @@ Copia esta carpeta en `ModSources` con el nombre `RevisorMods` y usa **Compilar 
 | `Interfaz` | La ventana. |
 | `Localization` | Los textos en español e inglés. |
 
+## Licencia
+
+Puedes usarlo gratis, incluirlo en colecciones y aprender del código. No puedes volver a subirlo, venderlo ni presentarlo como tuyo. Si reutilizas una parte, da crédito a **Liu** y enlaza aquí. Los detalles están en [LICENSE.md](LICENSE.md).
+
 ## English
 
 Checks your mods before they load, predicts load failures, and shows which bosses, NPCs and items are touched by several mods. Open it from the mods menu, with `/modcheck`, or with a key. It only reads mod files: it never runs their code or sends data online.
+
+Free to use, but do not re-upload, sell or claim it as yours. Credit **Liu** if you reuse code. See [LICENSE.md](LICENSE.md).

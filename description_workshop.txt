@@ -21,3 +21,5 @@ Checks your mods [b]before they load[/b] and explains what may fail.
 Open it from the mods menu, with /modcheck or with a key.
 
 [b]Limits:[/b] a mod can load correctly and still fail while you play. An overlap is not an error. Back up your worlds.
+
+[url=https://github.com/desingliuk-oss/RevisorMods]GitHub[/url]

@@ -3,3 +3,4 @@ author = Liu
 version = 0.2
 side = Client
 buildIgnore = *.csproj, *.user, *.sln, *.md, .gitignore, .gitattributes, .git\*, bin\*, obj\*, .vs\*, .vscode\*, Properties\*, capturas\*
+homepage = https://github.com/desingliuk-oss/RevisorMods
